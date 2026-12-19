@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio</title>
-<meta name="description" content="My portfolio: projects, skills and contact details.">
+<title>Yael Naor — Product Analyst · Data & AI</title>
+<meta name="description" content="Portfolio of Yael Naor, Product Analyst (Data & AI): AI agents and apps I built, plus academic projects in multi-agent LLMs, machine learning and simulation.">
+<link rel="canonical" href="https://yaelnaor1.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yaelnaor1.github.io/">
+<meta property="og:title" content="Yael Naor — Product Analyst · Data & AI">
+<meta property="og:description" content="AI agents and apps I built, plus academic projects in multi-agent LLMs, machine learning and simulation.">
+<meta property="og:image" content="https://yaelnaor1.github.io/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yael Naor, Product Analyst · Data & AI, portfolio">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -104,7 +117,7 @@
 
   .card { cursor: pointer; }
   .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .card .shots { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .card .shots { font-size: 13px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 7px; }
   dialog#pd {
     border: none; padding: 0; margin: auto; border-radius: 18px; width: min(920px, 94vw); max-height: 92vh;
     background: var(--card); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.35);
@@ -156,7 +169,7 @@
 const ME = {
   name:  "Yael Naor",
   role:  "Product Analyst · Data & AI",
-  bio:   "Product Analyst with a B.Sc. in Industrial Engineering & Management from Ben-Gurion University. I work where data, product and AI meet, and I like building tools that solve real problems. Here are some of the things I've built.",
+  bio:   "Industrial Engineering & Management graduate and Product Analyst on core B2C products with an AI-driven approach, turning user behavior data into actionable insights for Product Managers. Skilled in A/B testing, funnel and retention analysis, KPI dashboards, and SQL and Python data pipelines.",
   email: "yaeln10000@gmail.com",
   github:   "https://github.com/yaelnaor1",
   linkedin: "https://www.linkedin.com/in/yael--naor",
@@ -171,7 +184,7 @@ const ME = {
 // screenshots: optional list of ["file", "caption"], shown when the card is clicked.
 const GROUPS = [
   ["ai", "AI agents & apps", "Personal projects I built from idea to a working product."],
-  ["academic", "Academic projects", "Research and course projects from my degree and my exchange semester."],
+  ["academic", "Academic projects", "From my B.Sc. at Ben-Gurion University and my exchange semester at Politecnico di Torino."],
 ];
 
 const PROJECTS = [
@@ -231,7 +244,7 @@ const PROJECTS = [
   {
     group: "academic",
     title: "ORACLE: Multi-Agent Ambiguity Detection",
-    kind: "Final project",
+    kind: "Final project · Ben-Gurion University",
     year: "2026",
     summary: "Final project with Talya Saada, which we presented in class.",
     points: [
@@ -262,7 +275,7 @@ const PROJECTS = [
   {
     group: "academic",
     title: "Sentiment Analysis with Machine Learning",
-    kind: "Machine Learning course",
+    kind: "Machine Learning course · Ben-Gurion University",
     year: "2025",
     summary: "Classified ~40K social media posts as positive or negative, from the text and the post's metadata.",
     points: [
@@ -288,7 +301,7 @@ const PROJECTS = [
   {
     group: "academic",
     title: "Amusement Park Simulation",
-    kind: "Simulation course · Team project",
+    kind: "Simulation course · Ben-Gurion University · Team project",
     year: "2025",
     summary: "A discrete-event simulation of a busy amusement park, built to find where visitors lose time and test how to fix it.",
     points: [
@@ -315,7 +328,7 @@ const PROJECTS = [
   {
     group: "academic",
     title: "Computational Intelligence: Evolutionary Algorithms & Search",
-    kind: "Exchange at Politecnico di Torino",
+    kind: "Exchange semester · Politecnico di Torino",
     year: "2024",
     summary: "Master's-level course during my exchange semester in Italy.",
     points: [
@@ -337,8 +350,8 @@ const PROJECTS = [
   },
 ];
 
-const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/B testing", "Excel", "Git", "Java",
-                "LLM APIs", "Multi-agent pipelines", "Prompt engineering", "Claude Code", "React & TypeScript"];
+const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/B testing", "Excel", "Git",
+                "LLM APIs", "Multi-agent pipelines", "Prompt engineering", "Claude Code", "React & TypeScript", "Java"];
 </script>
 <!-- ===================================================================== -->
 
@@ -407,7 +420,7 @@ const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  document.title = `${ME.name} — Portfolio`;
+  document.title = `${ME.name} — ${ME.role}`;
   $("logo").textContent = ME.name;
   $("name").textContent = ME.name;
   $("role").textContent = ME.role;
@@ -432,7 +445,8 @@ const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/
       p.demo && ["Live demo", p.demo],
       ...(p.more || []),
     ].filter(Boolean);
-  const galleryLabel = (p) => `📷 ${p.screenshots.length} ${p.gallery || "screenshots"}, click to view`;
+  const CAM = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+  const galleryLabel = (p) => `${CAM}<span>${p.screenshots.length} ${esc(p.gallery || "screenshots")}, click to view</span>`;
   const CARD_PTS = 3;
 
   const card = (p, i) => `
