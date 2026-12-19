@@ -64,7 +64,12 @@
   h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 8px; }
   .sub { color: var(--muted); margin-bottom: 32px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .group + .group { margin-top: 56px; }
+  .group h3.gh { font-size: 21px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  .group h3.gh::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--accent); }
+  .group .gsub { color: var(--muted); font-size: 15px; margin: 4px 0 20px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; display: flex; flex-direction: column;
@@ -77,9 +82,13 @@
     background: var(--accent-soft); color: var(--accent); border-bottom: 1px solid var(--line);
   }
   .card .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .card h3 { font-size: 19px; }
+  .card h3 { font-size: 20px; line-height: 1.3; }
   .card .year { color: var(--muted); font-size: 13px; font-weight: 500; }
-  .card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card .main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  ul.pts { padding-left: 18px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+  ul.pts li::marker { color: var(--accent); }
+  .card .more-pts { font-size: 14px; color: var(--muted); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
     font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
@@ -119,6 +128,12 @@
   .pd-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
     background: var(--card); color: var(--text); font-size: 20px; cursor: pointer; z-index: 2; }
   .pd-note { font-size: 12px; color: var(--muted); font-style: italic; }
+  .pd-body .summary { color: var(--text); font-size: 16px; }
+  .pd-body ul.pts { font-size: 15.5px; gap: 6px; }
+  .pd-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 6px; }
+  .pd-links a { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600;
+    padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-soft); }
+  .pd-links a:hover { text-decoration: none; border-color: var(--accent); }
   .pd-inner.wide { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
   .pd-inner.wide .pd-stage img { max-height: 58vh; }
   @media (max-width: 760px) { .pd-inner { grid-template-columns: 1fr; overflow-y: auto; } .pd-stage img { max-height: 55vh; } }
@@ -149,20 +164,36 @@ const ME = {
 };
 
 // Add one block per project. Copy-paste a block to add more.
-// kind: shown next to the year (e.g. "Personal project", "Academic").
+// group: which section the project is shown in (see GROUPS below).
+// summary: one line under the title. points: the bullet points.
 // image: a file in the same folder (e.g. "images/project1.png") or "" for a colored placeholder.
-// github / demo: links, or "" to hide.
+// github / demo: links, or "" to hide. more: extra links, as ["label", "url"].
 // screenshots: optional list of ["file", "caption"], shown when the card is clicked.
+const GROUPS = [
+  ["ai", "AI agents & apps", "Personal projects I built from idea to a working product."],
+  ["academic", "Academic projects", "Research and course projects from my degree and my exchange semester."],
+];
+
 const PROJECTS = [
   {
+    group: "ai",
     title: "Event Planner App",
     kind: "Personal project",
     year: "2026",
-    description: "A full-stack web app for planning big events, which I used to plan my dad's 70th birthday party. It covers the guest list (with Excel import), WhatsApp invitation and reminder rounds, a personal RSVP link for each guest, seating, budget and tasks. Co-organizers' phones stay in sync live and get a push notification whenever a guest replies. One codebase runs a separate site per event type, each with its own design and texts. I also prototyped an AI voice agent that phones guests who haven't replied and saves their answer.",
+    summary: "A full-stack web app for planning big events. I used it to plan my dad's 70th birthday party.",
+    points: [
+      "Guest list with Excel import, seating, budget and tasks in one place",
+      "Sends WhatsApp invitations and reminder rounds, each with a personal RSVP link",
+      "Guests open their link, see the invitation and answer in one tap",
+      "Co-organizers' phones stay in sync live and get a push notification when a guest replies",
+      "One codebase runs a separate site per event type, each with its own design and texts",
+      "Prototyped an AI voice agent that phones guests who haven't replied and saves their answer",
+    ],
     tags: ["React", "TypeScript", "Supabase", "PWA", "Cloudflare Pages", "ElevenLabs", "MCP"],
     image: "images/event-planner.svg",
     screenshots: [
-      ["images/event/3-invitation.jpg", "The invitation page each guest opens from their personal link"],
+      ["images/event/0a-whatsapp.jpg", "The WhatsApp invitation, with a personal link for each guest"],
+      ["images/event/0b-guest-rsvp.jpg", "What the guest sees after clicking the link: their invitation and a one-tap RSVP"],
       ["images/event/1-home.jpg", "Organizer home: countdown and live RSVP numbers"],
       ["images/event/2-guests.jpg", "Guests: totals and the WhatsApp message rounds"],
       ["images/event/4-seating.jpg", "Seating: drag guests to tables"],
@@ -173,10 +204,19 @@ const PROJECTS = [
     demoData: true,
   },
   {
+    group: "ai",
     title: "AI Job Search Assistant",
     kind: "Personal project",
     year: "2026",
-    description: "A system of AI agents that runs my job search. Twice a day a cloud routine searches job boards and company careers pages, scores each job against my profile, plans a tailored CV using only verified facts, and emails me a digest I can answer by reply. A dashboard tracks applications and interviews, and separate skills handle company research and day-by-day interview prep.",
+    summary: "A system of AI agents that runs my job search, from finding jobs to preparing for interviews.",
+    points: [
+      "Twice a day, searches job boards and company careers pages and scores each job against my profile",
+      "Explores each company I apply to: its product, business and recent news",
+      "Creates day-by-day interview prep plans for each interview",
+      "Plans a tailored CV for each job, using only verified facts",
+      "Emails me a digest that I can answer by reply",
+      "A dashboard tracks applications, follow-ups and interviews",
+    ],
     tags: ["Claude Code", "AI agents", "Python", "Gmail API", "Automation"],
     image: "images/job-search.svg",
     screenshots: [
@@ -189,10 +229,17 @@ const PROJECTS = [
     demoData: true,
   },
   {
+    group: "academic",
     title: "ORACLE: Multi-Agent Ambiguity Detection",
-    kind: "Academic · Final project",
+    kind: "Final project",
     year: "2026",
-    description: "Final project with Talya Saada, which we presented in class. A multi-agent LLM pipeline (GPT-4o, Claude) that detects ambiguous questions and asks a clarifying question instead of guessing, to reduce hallucinations. We compared it with single-model and debate-based systems on AmbigQA queries, with Gemini as an independent judge.",
+    summary: "Final project with Talya Saada, which we presented in class.",
+    points: [
+      "A multi-agent LLM pipeline (GPT-4o, Claude) that detects ambiguous questions",
+      "Asks a clarifying question instead of guessing, to reduce hallucinations",
+      "Compared with single-model and debate-based systems on AmbigQA queries",
+      "Gemini served as an independent judge",
+    ],
     tags: ["Python", "LLM APIs", "Multi-agent", "GPT-4o", "Claude", "Gemini", "Evaluation"],
     image: "images/oracle.svg",
     screenshots: [
@@ -208,27 +255,81 @@ const PROJECTS = [
       ["images/oracle/10-results.jpg", "Results: multi-agent systems vs. single-model baselines"],
       ["images/oracle/11-conclusion.jpg", "Conclusion and future work"],
     ],
+    gallery: "slides",
     github: "https://github.com/yaelnaor1/ORACLE-Ambiguity-Detection",
     demo: "",
   },
   {
+    group: "academic",
     title: "Sentiment Analysis with Machine Learning",
-    kind: "Academic · ML course",
+    kind: "Machine Learning course",
     year: "2025",
-    description: "Classified ~40K social media posts as positive or negative from the text and post metadata. Covered EDA, pre-processing, NLP features (TF-IDF, n-grams, BERT embeddings) and feature selection, then compared logistic regression, decision trees, SVM and neural networks. The final Keras network reached 0.978 validation AUC. Also explored K-Medoids clustering.",
+    summary: "Classified ~40K social media posts as positive or negative, from the text and the post's metadata.",
+    points: [
+      "Exploratory analysis, pre-processing and feature engineering",
+      "NLP features: TF-IDF, n-grams and BERT embeddings, then feature selection",
+      "Compared decision trees, SVM and neural networks with cross-validation and grid search",
+      "The final Keras network reached 0.978 validation AUC",
+      "Also explored unsupervised clustering with K-Medoids",
+    ],
     tags: ["Python", "scikit-learn", "Keras", "BERT", "NLP", "pandas"],
     image: "images/sentiment.svg",
+    screenshots: [
+      ["images/ml/1-eda.jpg", "Exploration: positive posts use 5× more hashtags, and users with more previous posts write more positively"],
+      ["images/ml/2-features.jpg", "Feature selection: correlation matrix and Fisher scores"],
+      ["images/ml/3-tuning.jpg", "Tuning: decision tree depth and neural network structure"],
+      ["images/ml/4-results.jpg", "Results: ROC curve and the confusion matrix of the improved model"],
+      ["images/ml/5-clustering.jpg", "Unsupervised: K-Medoids clusters compared with the sentiment labels"],
+    ],
+    gallery: "charts from my report",
     github: "https://github.com/yaelnaor1/sentiment-analysis-ml",
     demo: "",
   },
   {
+    group: "academic",
+    title: "Amusement Park Simulation",
+    kind: "Simulation course · Team project",
+    year: "2025",
+    summary: "A discrete-event simulation of a busy amusement park, built to find where visitors lose time and test how to fix it.",
+    points: [
+      "Modeled visitors (families, couples, teens, singles), rides and the entrance cashiers, from 10:00 to 22:00",
+      "Tested an alternative within a ₪65,000 budget: self-service kiosks and more capacity on the busiest ride",
+      "Over 112 runs, the entrance queue dropped from 5.2 to 0.14 people and rides per hour rose from 10 to 16.5",
+      "Measured queue length at the cashiers and rides, and rides per hour for each visitor",
+      "The alternative improved all three measures at a 90% confidence level",
+    ],
+    tags: ["Python", "Discrete-event simulation", "Statistics", "Operations research"],
+    image: "images/simulation.svg",
+    screenshots: [
+      ["images/sim/1-event-graph.jpg", "The event graph: how visitors move between arrival, cashiers, rides, food and exit"],
+      ["images/sim/2-challenges.jpg", "The main challenges: crowded entrance, long ride queues, few rides per visit"],
+      ["images/sim/3-alternative.jpg", "The alternative we tested, its expected effects and its cost"],
+      ["images/sim/4-results-current.jpg", "Results for the park today, over 112 runs"],
+      ["images/sim/5-results-alternative.jpg", "Results with the alternative: much shorter queues"],
+      ["images/sim/6-conclusions.jpg", "Conclusions and recommendations"],
+    ],
+    gallery: "slides",
+    note: "The presentation is in Hebrew.",
+    github: "",
+    demo: "",
+  },
+  {
+    group: "academic",
     title: "Computational Intelligence: Evolutionary Algorithms & Search",
-    kind: "Academic · Exchange at Politecnico di Torino",
+    kind: "Exchange at Politecnico di Torino",
     year: "2024",
-    description: "Master's-level course during my exchange in Italy. For the final project I built genetic programming from scratch: a population of formulas, stored as expression trees, evolves to discover the hidden mathematical function behind each of 8 datasets, with parameters that adapt when progress stalls. In the labs I solved the Traveling Salesman Problem with an evolutionary algorithm that beat both greedy methods on every country tested, and the n-puzzle with A* search.",
+    summary: "Master's-level course during my exchange semester in Italy.",
+    points: [
+      "Final project: built genetic programming from scratch",
+      "A population of formulas, stored as expression trees, evolves to find the hidden function behind each of 8 datasets",
+      "Its parameters adapt when progress stalls",
+      "Lab: solved the Traveling Salesman Problem with an evolutionary algorithm that beat both greedy methods on every country tested",
+      "Lab: solved the n-puzzle with A* search",
+    ],
     tags: ["Python", "Genetic programming", "Evolutionary algorithms", "A* search", "Optimization", "NumPy"],
     image: "images/torino-ci.svg",
     github: "https://github.com/yaelnaor1/symbolic-regression-genetic-programming",
+    githubLabel: "Final project: symbolic regression",
     demo: "",
     more: [
       ["TSP: greedy vs. evolutionary", "https://github.com/yaelnaor1/tsp-greedy-vs-evolutionary"],
@@ -264,8 +365,8 @@ const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="sub">A selection of things I've built.</p>
-    <div class="grid" id="grid"></div>
+    <p class="sub">A selection of things I've built. Click a project to see screenshots and slides.</p>
+    <div id="grid"></div>
   </div>
 </section>
 
@@ -327,26 +428,41 @@ const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/
     btn(ME.github, "GitHub") + btn(ME.linkedin, "LinkedIn") + btn(ME.cv, "CV");
   $("contact-buttons").innerHTML = contactBtns;
 
-  $("grid").innerHTML = PROJECTS.map((p, i) => `
+  const linkList = (p) => [
+      p.github && [p.githubLabel || "Code on GitHub", p.github],
+      p.demo && ["Live demo", p.demo],
+      ...(p.more || []),
+    ].filter(Boolean);
+  const galleryLabel = (p) => `📷 ${p.screenshots.length} ${p.gallery || "screenshots"}, click to view`;
+  const CARD_PTS = 3;
+
+  const card = (p, i) => `
     <article class="card" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
       ${p.image
-        ? `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">`
+        ? `<img src="${esc(p.image)}" alt="${esc(p.title)} illustration" loading="lazy">`
         : `<div class="placeholder">${esc(p.title.charAt(0))}</div>`}
       <div class="body">
         <div>
           <h3>${esc(p.title)}</h3>
           <div class="year">${[p.kind, p.year].filter(Boolean).map(esc).join(" · ")}</div>
         </div>
-        <p>${esc(p.description)}</p>
-        <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${(p.screenshots || []).length ? `<div class="shots">📷 ${p.screenshots.length} ${/slide/i.test(p.screenshots[0][0]) || p.title.startsWith("ORACLE") ? "slides" : "screenshots"}, click to view</div>` : ""}
-        <div class="links">
-          ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Code →</a>` : ""}
-          ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>` : ""}
-          ${(p.more || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}
+        <div class="main">
+          <p>${esc(p.summary)}</p>
+          <ul class="pts">${(p.points || []).slice(0, CARD_PTS).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${(p.points || []).length > CARD_PTS ? `<div class="more-pts">+ ${p.points.length - CARD_PTS} more</div>` : ""}
         </div>
+        <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${(p.screenshots || []).length ? `<div class="shots">${galleryLabel(p)}</div>` : ""}
+        <div class="links">${linkList(p).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>
       </div>
-    </article>`).join("");
+    </article>`;
+
+  $("grid").innerHTML = GROUPS.map(([id, name, sub]) => {
+    const items = PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.group === id);
+    if (!items.length) return "";
+    return `<div class="group"><h3 class="gh">${esc(name)}</h3><p class="gsub">${esc(sub)}</p>
+      <div class="grid">${items.map(([p, i]) => card(p, i)).join("")}</div></div>`;
+  }).join("");
 
   $("skill-list").innerHTML = SKILLS.map(s => `<span class="skill">${esc(s)}</span>`).join("");
 
@@ -370,14 +486,12 @@ const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/
     $("pd-body").innerHTML = `
       <h3 id="pd-title">${esc(p.title)}</h3>
       <div class="year">${[p.kind, p.year].filter(Boolean).map(esc).join(" · ")}</div>
-      <p>${esc(p.description)}</p>
+      <p class="summary">${esc(p.summary)}</p>
+      <ul class="pts">${(p.points || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="links">
-        ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Code →</a>` : ""}
-        ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>` : ""}
-        ${(p.more || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}
-      </div>
-      ${p.demoData ? `<p class="pd-note">Screenshots show demo data.</p>` : ""}`;
+      ${linkList(p).length ? `<div class="pd-links">${linkList(p).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : ""}
+      ${p.demoData ? `<p class="pd-note">Screenshots show demo data.</p>` : ""}
+      ${p.note ? `<p class="pd-note">${esc(p.note)}</p>` : ""}`;
     const inner = pd.querySelector(".pd-inner"); inner.classList.remove("wide");
     if (shots.length) {
       const probe = new Image();
