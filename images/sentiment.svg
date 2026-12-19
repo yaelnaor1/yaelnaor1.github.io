@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter,system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdf4"/><stop offset="1" stop-color="#fef2f2"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#14532d" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- posts -->
+  <g filter="url(#sh)">
+    <g transform="translate(40 50)"><rect width="230" height="70" rx="14" fill="#fff"/>
+      <circle cx="30" cy="35" r="16" fill="#dcfce7"/><text x="30" y="41" text-anchor="middle" font-size="18">😊</text>
+      <rect x="56" y="24" width="140" height="8" rx="4" fill="#d6d3d1"/><rect x="56" y="38" width="100" height="7" rx="3.5" fill="#e7e5e4"/>
+      <rect x="166" y="46" width="50" height="16" rx="8" fill="#22c55e"/><text x="191" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">positive</text></g>
+    <g transform="translate(70 145)"><rect width="230" height="70" rx="14" fill="#fff"/>
+      <circle cx="30" cy="35" r="16" fill="#fee2e2"/><text x="30" y="41" text-anchor="middle" font-size="18">😞</text>
+      <rect x="56" y="24" width="120" height="8" rx="4" fill="#d6d3d1"/><rect x="56" y="38" width="90" height="7" rx="3.5" fill="#e7e5e4"/>
+      <rect x="166" y="46" width="50" height="16" rx="8" fill="#ef4444"/><text x="191" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">negative</text></g>
+    <g transform="translate(40 240)"><rect width="230" height="70" rx="14" fill="#fff"/>
+      <circle cx="30" cy="35" r="16" fill="#dcfce7"/><text x="30" y="41" text-anchor="middle" font-size="18">😍</text>
+      <rect x="56" y="24" width="130" height="8" rx="4" fill="#d6d3d1"/><rect x="56" y="38" width="110" height="7" rx="3.5" fill="#e7e5e4"/>
+      <rect x="166" y="46" width="50" height="16" rx="8" fill="#22c55e"/><text x="191" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">positive</text></g>
+  </g>
+  <!-- ROC chart -->
+  <g filter="url(#sh)" transform="translate(340 50)">
+    <rect width="260" height="260" rx="16" fill="#fff"/>
+    <text x="20" y="34" font-size="13" font-weight="700" fill="#1c1917">ROC curve</text>
+    <text x="240" y="34" text-anchor="end" font-size="13" font-weight="800" fill="#16a34a">AUC 0.978</text>
+    <g transform="translate(36 56)">
+      <path d="M0 0V180H190" fill="none" stroke="#d6d3d1" stroke-width="2"/>
+      <path d="M0 180L190 0" stroke="#e7e5e4" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M0 180C4 40 30 10 190 0V180Z" fill="#dcfce7" opacity=".7"/>
+      <path d="M0 180C4 40 30 10 190 0" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

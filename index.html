@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<meta name="description" content="My portfolio: projects, skills and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09; --card: #1c1917; --text: #fafaf9; --muted: #a8a29e;
+      --line: #292524; --accent: #818cf8; --accent-soft: #1e1b4b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .logo { font-weight: 700; color: var(--text); }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav ul a { color: var(--muted); font-weight: 500; font-size: 15px; }
+
+  header.wrap { padding-top: 96px; padding-bottom: 72px; }
+  .hello { color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+  .role { font-size: clamp(20px, 3vw, 26px); color: var(--muted); margin-top: 8px; font-weight: 500; }
+  .bio { max-width: 620px; margin-top: 20px; font-size: 17px; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); color: var(--text); background: var(--card);
+  }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+  .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .card .placeholder {
+    aspect-ratio: 16/9; display: grid; place-items: center; font-size: 40px; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); border-bottom: 1px solid var(--line);
+  }
+  .card .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font-size: 19px; }
+  .card .year { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; font-weight: 600; padding-top: 4px; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); font-weight: 500; font-size: 15px;
+  }
+
+  .card { cursor: pointer; }
+  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card .shots { font-size: 13px; font-weight: 600; color: var(--accent); }
+  dialog#pd {
+    border: none; padding: 0; margin: auto; border-radius: 18px; width: min(920px, 94vw); max-height: 92vh;
+    background: var(--card); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  }
+  dialog#pd::backdrop { background: rgba(12,10,9,.6); backdrop-filter: blur(3px); }
+  .pd-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); max-height: 92vh; }
+  .pd-media { background: var(--accent-soft); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .pd-stage { position: relative; flex: 1; display: grid; place-items: center; padding: 20px; min-height: 0; }
+  .pd-stage img { max-width: 100%; max-height: 62vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); object-fit: contain; }
+  .pd-cap { padding: 0 20px 12px; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.6em; }
+  .pd-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 20px; cursor: pointer; }
+  .pd-nav.prev { left: 10px; } .pd-nav.next { right: 10px; }
+  .pd-thumbs { display: flex; gap: 8px; padding: 0 16px 16px; overflow-x: auto; justify-content: safe center; }
+  .pd-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; flex: none; opacity: .65; }
+  .pd-thumbs button[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+  .pd-thumbs img { display: block; height: 54px; border-radius: 6px; }
+  .pd-body { padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .pd-body h3 { font-size: 24px; line-height: 1.2; padding-right: 32px; }
+  .pd-body p { color: var(--muted); }
+  .pd-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font-size: 20px; cursor: pointer; z-index: 2; }
+  .pd-note { font-size: 12px; color: var(--muted); font-style: italic; }
+  .pd-inner.wide { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .pd-inner.wide .pd-stage img { max-height: 58vh; }
+  @media (max-width: 760px) { .pd-inner { grid-template-columns: 1fr; overflow-y: auto; } .pd-stage img { max-height: 55vh; } }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 600px) {
+    nav ul { gap: 16px; }
+    header.wrap { padding-top: 64px; padding-bottom: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+  ✏️  EDIT EVERYTHING HERE — this is the only part you need to change.
+     Save the file and refresh the page to see your changes.
+====================================================================== -->
+<script>
+const ME = {
+  name:  "Yael Naor",
+  role:  "Product Analyst · Data & AI",
+  bio:   "Product Analyst at MyHeritage with a B.Sc. in Industrial Engineering & Management from Ben-Gurion University. I work where data, product and AI meet, and I like building tools that solve real problems. Here are some of the things I've built.",
+  email: "yaeln10000@gmail.com",
+  github:   "https://github.com/yaelnaor1",
+  linkedin: "https://www.linkedin.com/in/yael--naor",
+  cv:       "",   // e.g. "cv.pdf" — put the PDF in the same folder. Leave "" to hide the button.
+};
+
+// Add one block per project. Copy-paste a block to add more.
+// kind: shown next to the year (e.g. "Personal project", "Academic").
+// image: a file in the same folder (e.g. "images/project1.png") or "" for a colored placeholder.
+// github / demo: links, or "" to hide.
+// screenshots: optional list of ["file", "caption"], shown when the card is clicked.
+const PROJECTS = [
+  {
+    title: "Event Planner App",
+    kind: "Personal project",
+    year: "2026",
+    description: "A full-stack web app for planning big events, which I used to plan my dad's 70th birthday party. It covers the guest list (with Excel import), WhatsApp invitation and reminder rounds, a personal RSVP link for each guest, seating, budget and tasks. Co-organizers' phones stay in sync live and get a push notification whenever a guest replies. One codebase runs a separate site per event type, each with its own design and texts. I also prototyped an AI voice agent that phones guests who haven't replied and saves their answer.",
+    tags: ["React", "TypeScript", "Supabase", "PWA", "Cloudflare Pages", "ElevenLabs", "MCP"],
+    image: "images/event-planner.svg",
+    screenshots: [
+      ["images/event/3-invitation.jpg", "The invitation page each guest opens from their personal link"],
+      ["images/event/1-home.jpg", "Organizer home: countdown and live RSVP numbers"],
+      ["images/event/2-guests.jpg", "Guests: totals and the WhatsApp message rounds"],
+      ["images/event/4-seating.jpg", "Seating: drag guests to tables"],
+      ["images/event/5-budget.jpg", "Budget: planned vs. actual costs"],
+    ],
+    github: "",
+    demo: "",
+    demoData: true,
+  },
+  {
+    title: "AI Job Search Assistant",
+    kind: "Personal project",
+    year: "2026",
+    description: "A system of AI agents that runs my job search. Twice a day a cloud routine searches job boards and company careers pages, scores each job against my profile, plans a tailored CV using only verified facts, and emails me a digest I can answer by reply. A dashboard tracks applications and interviews, and separate skills handle company research and day-by-day interview prep.",
+    tags: ["Claude Code", "AI agents", "Python", "Gmail API", "Automation"],
+    image: "images/job-search.svg",
+    screenshots: [
+      ["images/jobs/1-matches.jpg", "New job matches, scored for fit, with tailored CVs ready"],
+      ["images/jobs/2-applied.jpg", "Applications sent, follow-up reminders and which direction gets replies"],
+      ["images/jobs/3-prep.jpg", "Day-by-day interview prep plans"],
+    ],
+    github: "",
+    demo: "",
+    demoData: true,
+  },
+  {
+    title: "ORACLE: Multi-Agent Ambiguity Detection",
+    kind: "Academic · Final project",
+    year: "2026",
+    description: "Final project with Talya Saada, which we presented in class. A multi-agent LLM pipeline (GPT-4o, Claude) that detects ambiguous questions and asks a clarifying question instead of guessing, to reduce hallucinations. We compared it with single-model and debate-based systems on AmbigQA queries, with Gemini as an independent judge.",
+    tags: ["Python", "LLM APIs", "Multi-agent", "GPT-4o", "Claude", "Gemini", "Evaluation"],
+    image: "images/oracle.svg",
+    screenshots: [
+      ["images/oracle/01-title.jpg", "Our final presentation, Ben-Gurion University"],
+      ["images/oracle/02-what-is-ambiguity.jpg", "What is ambiguity? A question that can be understood in more than one way"],
+      ["images/oracle/03-types-of-ambiguity.jpg", "Types of ambiguity: lexical, syntactic and contextual"],
+      ["images/oracle/04-problem.jpg", "The problem: LLMs confidently answer ambiguous questions"],
+      ["images/oracle/05-lit-timeline.jpg", "Literature review: how ambiguity resolution evolved, from rules to reasoning"],
+      ["images/oracle/06-lit-insights.jpg", "Key insights from the literature that shaped our design"],
+      ["images/oracle/07-three-systems.jpg", "Three systems compared: single model, Debate-Lite and ORACLE"],
+      ["images/oracle/08-pipeline.jpg", "The ORACLE pipeline: 6 agents in 4 reasoning rounds"],
+      ["images/oracle/09-dataset.jpg", "The dataset: AmbigQA queries"],
+      ["images/oracle/10-results.jpg", "Results: multi-agent systems vs. single-model baselines"],
+      ["images/oracle/11-conclusion.jpg", "Conclusion and future work"],
+    ],
+    github: "https://github.com/yaelnaor1/ORACLE-Ambiguity-Detection",
+    demo: "",
+  },
+  {
+    title: "Sentiment Analysis with Machine Learning",
+    kind: "Academic · ML course",
+    year: "2025",
+    description: "Classified ~40K social media posts as positive or negative from the text and post metadata. Covered EDA, pre-processing, NLP features (TF-IDF, n-grams, BERT embeddings) and feature selection, then compared logistic regression, decision trees, SVM and neural networks. The final Keras network reached 0.978 validation AUC. Also explored K-Medoids clustering.",
+    tags: ["Python", "scikit-learn", "Keras", "BERT", "NLP", "pandas"],
+    image: "images/sentiment.svg",
+    github: "https://github.com/yaelnaor1/sentiment-analysis-ml",
+    demo: "",
+  },
+  {
+    title: "Computational Intelligence: Evolutionary Algorithms & Search",
+    kind: "Academic · Exchange at Politecnico di Torino",
+    year: "2024",
+    description: "Master's-level course during my exchange in Italy. For the final project I built genetic programming from scratch: a population of formulas, stored as expression trees, evolves to discover the hidden mathematical function behind each of 8 datasets, with parameters that adapt when progress stalls. In the labs I solved the Traveling Salesman Problem with an evolutionary algorithm that beat both greedy methods on every country tested, and the n-puzzle with A* search.",
+    tags: ["Python", "Genetic programming", "Evolutionary algorithms", "A* search", "Optimization", "NumPy"],
+    image: "images/torino-ci.svg",
+    github: "https://github.com/yaelnaor1/symbolic-regression-genetic-programming",
+    demo: "",
+    more: [
+      ["TSP: greedy vs. evolutionary", "https://github.com/yaelnaor1/tsp-greedy-vs-evolutionary"],
+      ["N-puzzle with A*", "https://github.com/yaelnaor1/n-puzzle-astar-solver"],
+    ],
+  },
+];
+
+const SKILLS = ["SQL", "Python", "Tableau", "Mixpanel", "Looker", "Airflow", "A/B testing", "Excel", "Git", "Java",
+                "LLM APIs", "Multi-agent pipelines", "Prompt engineering", "Claude Code", "React & TypeScript"];
+</script>
+<!-- ===================================================================== -->
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" id="logo"></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap">
+  <p class="hello">Hi, I'm</p>
+  <h1 id="name"></h1>
+  <p class="role" id="role"></p>
+  <p class="bio" id="bio"></p>
+  <div class="buttons" id="buttons"></div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">A selection of things I've built.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools and technologies I work with.</p>
+    <div class="skills" id="skill-list"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">I'm open to new opportunities — feel free to reach out.</p>
+    <div class="buttons" id="contact-buttons"></div>
+  </div>
+</section>
+
+<dialog id="pd" aria-labelledby="pd-title">
+  <button class="pd-close" type="button" aria-label="Close">×</button>
+  <div class="pd-inner">
+    <div class="pd-media">
+      <div class="pd-stage">
+        <button class="pd-nav prev" type="button" aria-label="Previous screenshot">‹</button>
+        <img id="pd-img" alt="">
+        <button class="pd-nav next" type="button" aria-label="Next screenshot">›</button>
+      </div>
+      <div class="pd-cap" id="pd-cap"></div>
+      <div class="pd-thumbs" id="pd-thumbs"></div>
+    </div>
+    <div class="pd-body" id="pd-body"></div>
+  </div>
+</dialog>
+
+<footer>© <span id="yr"></span> <span id="foot-name"></span></footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  document.title = `${ME.name} — Portfolio`;
+  $("logo").textContent = ME.name;
+  $("name").textContent = ME.name;
+  $("role").textContent = ME.role;
+  $("bio").textContent = ME.bio;
+  $("foot-name").textContent = ME.name;
+  $("yr").textContent = new Date().getFullYear();
+
+  const btn = (href, label, primary) =>
+    href ? `<a class="btn${primary ? " primary" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : "";
+
+  const contactBtns =
+    btn(ME.email && "mailto:" + ME.email, "Email me", true) +
+    btn(ME.linkedin, "LinkedIn") +
+    btn(ME.github, "GitHub") +
+    btn(ME.cv, "Download CV");
+  $("buttons").innerHTML = `<a class="btn primary" href="#projects">See my projects</a>` +
+    btn(ME.github, "GitHub") + btn(ME.linkedin, "LinkedIn") + btn(ME.cv, "CV");
+  $("contact-buttons").innerHTML = contactBtns;
+
+  $("grid").innerHTML = PROJECTS.map((p, i) => `
+    <article class="card" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
+      ${p.image
+        ? `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">`
+        : `<div class="placeholder">${esc(p.title.charAt(0))}</div>`}
+      <div class="body">
+        <div>
+          <h3>${esc(p.title)}</h3>
+          <div class="year">${[p.kind, p.year].filter(Boolean).map(esc).join(" · ")}</div>
+        </div>
+        <p>${esc(p.description)}</p>
+        <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${(p.screenshots || []).length ? `<div class="shots">📷 ${p.screenshots.length} ${/slide/i.test(p.screenshots[0][0]) || p.title.startsWith("ORACLE") ? "slides" : "screenshots"}, click to view</div>` : ""}
+        <div class="links">
+          ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Code →</a>` : ""}
+          ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>` : ""}
+          ${(p.more || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}
+        </div>
+      </div>
+    </article>`).join("");
+
+  $("skill-list").innerHTML = SKILLS.map(s => `<span class="skill">${esc(s)}</span>`).join("");
+
+  // ----- project details with screenshot gallery -----
+  const pd = $("pd");
+  let shots = [], cur = 0;
+  const showShot = (k) => {
+    cur = (k + shots.length) % shots.length;
+    const [src, cap] = shots[cur];
+    $("pd-img").src = src; $("pd-img").alt = cap || "";
+    $("pd-cap").textContent = cap || "";
+    [...$("pd-thumbs").children].forEach((b, j) => b.setAttribute("aria-current", j === cur));
+  };
+  function openProject(i) {
+    const p = PROJECTS[i];
+    shots = (p.screenshots && p.screenshots.length) ? p.screenshots : [[p.image, ""]].filter(x => x[0]);
+    const many = shots.length > 1;
+    pd.querySelectorAll(".pd-nav").forEach(b => b.hidden = !many);
+    $("pd-thumbs").innerHTML = many ? shots.map(([src], j) => `<button type="button" data-k="${j}" aria-label="Screenshot ${j + 1}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
+    pd.querySelector(".pd-media").hidden = !shots.length;
+    $("pd-body").innerHTML = `
+      <h3 id="pd-title">${esc(p.title)}</h3>
+      <div class="year">${[p.kind, p.year].filter(Boolean).map(esc).join(" · ")}</div>
+      <p>${esc(p.description)}</p>
+      <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="links">
+        ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">Code →</a>` : ""}
+        ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>` : ""}
+        ${(p.more || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}
+      </div>
+      ${p.demoData ? `<p class="pd-note">Screenshots show demo data.</p>` : ""}`;
+    const inner = pd.querySelector(".pd-inner"); inner.classList.remove("wide");
+    if (shots.length) {
+      const probe = new Image();
+      probe.onload = () => inner.classList.toggle("wide", probe.naturalWidth > probe.naturalHeight * 1.2 && !!(p.screenshots || []).length);
+      probe.src = shots[0][0];
+      showShot(0);
+    }
+    pd.showModal();
+  }
+  $("grid").addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const c = e.target.closest(".card"); if (c) openProject(+c.dataset.i);
+  });
+  $("grid").addEventListener("keydown", e => {
+    const c = e.target.closest(".card");
+    if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(+c.dataset.i); }
+  });
+  pd.querySelector(".prev").onclick = () => showShot(cur - 1);
+  pd.querySelector(".next").onclick = () => showShot(cur + 1);
+  $("pd-thumbs").onclick = e => { const b = e.target.closest("button"); if (b) showShot(+b.dataset.k); };
+  pd.querySelector(".pd-close").onclick = () => pd.close();
+  pd.addEventListener("click", e => { if (e.target === pd) pd.close(); });
+  pd.addEventListener("keydown", e => {
+    if (shots.length > 1 && e.key === "ArrowRight") showShot(cur + 1);
+    if (shots.length > 1 && e.key === "ArrowLeft") showShot(cur - 1);
+  });
+</script>
+</body>
+</html>
