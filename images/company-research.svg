@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter,system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2545"/><stop offset="1" stop-color="#13315c"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#5aa9ff" stop-opacity=".45"/><stop offset="1" stop-color="#5aa9ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".3"><circle cx="36" cy="34" r="1.5"/><circle cx="610" cy="40" r="1.5"/><circle cx="590" cy="330" r="1.5"/><circle cx="60" cy="330" r="1.5"/><circle cx="300" cy="22" r="1.5"/></g>
+
+  <!-- search box -->
+  <g transform="translate(24 150)">
+    <rect width="150" height="58" rx="14" fill="#fff"/>
+    <text x="14" y="22" font-size="10.5" font-weight="600" fill="#6b7280">Research a company</text>
+    <circle cx="22" cy="39" r="6" fill="none" stroke="#257de0" stroke-width="2.2"/><line x1="26.5" y1="43.5" x2="31" y2="48" stroke="#257de0" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="38" y="44" font-size="14" font-weight="700" fill="#111827">Any company</text>
+    <path d="M150 23l13 6-13 6z" fill="#fff"/>
+  </g>
+
+  <!-- agent team -->
+  <circle cx="272" cy="180" r="100" fill="url(#glow)"/>
+  <g stroke="#8ec5ff" stroke-width="1.8" opacity=".6">
+    <line x1="272" y1="180" x2="220" y2="108"/><line x1="272" y1="180" x2="324" y2="108"/><line x1="272" y1="180" x2="204" y2="182"/>
+    <line x1="272" y1="180" x2="340" y2="182"/><line x1="272" y1="180" x2="222" y2="254"/><line x1="272" y1="180" x2="322" y2="254"/>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <circle cx="220" cy="108" r="20" fill="#257de0"/><text x="220" y="114">📊</text>
+    <circle cx="324" cy="108" r="20" fill="#257de0"/><text x="324" y="114">📈</text>
+    <circle cx="204" cy="182" r="20" fill="#257de0"/><text x="204" y="188">👥</text>
+    <circle cx="340" cy="182" r="20" fill="#257de0"/><text x="340" y="188">💰</text>
+    <circle cx="222" cy="254" r="20" fill="#257de0"/><text x="222" y="260">🧩</text>
+    <circle cx="322" cy="254" r="20" fill="#257de0"/><text x="322" y="260">📰</text>
+    <circle cx="272" cy="180" r="27" fill="#00b894"/>
+    <path d="M259 181l9 9 17-18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="272" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#bcd9ff">specialist agents + fact-checker</text>
+
+  <!-- arrow -->
+  <path d="M372 180h34" stroke="#8ec5ff" stroke-width="2.5" stroke-linecap="round"/><path d="M404 174l10 6-10 6z" fill="#8ec5ff"/>
+
+  <!-- report -->
+  <g transform="translate(424 66)">
+    <rect width="192" height="228" rx="14" fill="#fff"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#111827">Research report</text>
+    <g font-size="8.5" font-weight="700">
+      <rect x="16" y="38" width="38" height="14" rx="3" fill="#e3f4e8"/><text x="20" y="48" fill="#0b6b2e">Filing</text>
+      <rect x="58" y="38" width="50" height="14" rx="3" fill="#e4edf9"/><text x="62" y="48" fill="#1d4f91">Company</text>
+      <rect x="112" y="38" width="36" height="14" rx="3" fill="#fbf0dc"/><text x="116" y="48" fill="#7a4a00">Press</text>
+    </g>
+    <!-- KPI tiles -->
+    <g>
+      <rect x="16" y="62" width="76" height="40" rx="7" fill="#f3f4f6"/><rect x="100" y="62" width="76" height="40" rx="7" fill="#f3f4f6"/>
+      <rect x="24" y="72" width="34" height="5" rx="2" fill="#9ca3af"/><rect x="24" y="84" width="52" height="9" rx="2" fill="#111827"/>
+      <rect x="108" y="72" width="34" height="5" rx="2" fill="#9ca3af"/><rect x="108" y="84" width="44" height="9" rx="2" fill="#111827"/>
+    </g>
+    <!-- bar chart -->
+    <line x1="16" y1="170" x2="176" y2="170" stroke="#e5e7eb"/>
+    <g>
+      <rect x="24" y="150" width="14" height="20" rx="3" fill="#257de0"/><rect x="40" y="158" width="14" height="12" rx="3" fill="#f47230"/>
+      <rect x="64" y="138" width="14" height="32" rx="3" fill="#257de0"/><rect x="80" y="152" width="14" height="18" rx="3" fill="#f47230"/>
+      <rect x="104" y="126" width="14" height="44" rx="3" fill="#257de0"/><rect x="120" y="146" width="14" height="24" rx="3" fill="#f47230"/>
+      <rect x="144" y="114" width="14" height="56" rx="3" fill="#257de0"/><rect x="160" y="138" width="14" height="32" rx="3" fill="#f47230"/>
+    </g>
+    <!-- cited lines -->
+    <g fill="#d1d5db">
+      <rect x="16" y="184" width="130" height="6" rx="3"/><rect x="16" y="198" width="150" height="6" rx="3"/><rect x="16" y="212" width="104" height="6" rx="3"/>
+    </g>
+    <g fill="#eaf2fc"><rect x="150" y="182" width="12" height="10" rx="2"/><rect x="170" y="196" width="12" height="10" rx="2"/><rect x="124" y="210" width="12" height="10" rx="2"/></g>
+    <g font-size="7.5" font-weight="700" fill="#1d4f91" text-anchor="middle"><text x="156" y="190">1</text><text x="176" y="204">2</text><text x="130" y="218">3</text></g>
+  </g>
+</svg>
